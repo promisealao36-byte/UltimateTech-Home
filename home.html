@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ultimate Tech</title>
+    <style>
+      /*  */
+    </style>
+  </head>
+  <link rel="stylesheet" href="home.css" />
+  <body>
+    <!-- LOADER -->
+    <div id="loader">
+      <div id="loader-logo">⚡ Ultimate Tech</div>
+      <div id="loader-line"></div>
+    </div>
+  </body>
+    <section class="HOME">
+      <!-- ── NAVBAR ── -->
+      <nav
+        style="
+          position: fixed;
+          width: 100%;
+          top: 0;
+          z-index: 999;
+          padding: 16px 40px;
+        "
+      >
+        <div class="logo">⚡ Ultimate Tech</div>
+        <ul class="nav-links">
+          <li><a href="#HOME" style="color: #a8c4ff">Home</a></li>
+          <li><a href="cart.html">Cart<span class="cart-badge" id="cartBadge">0</span></a></li>
+          <li><a href="Product.html">Products</a></li>
+          <li><a href="contact.html">Contact Us </a></li>
+        </ul>
+      <button
+          class="hamburger"
+          id="hamburger"
+          onclick="toggleMenu()"
+          aria-label="Toggle menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+
+      <!-- ── MOBILE MENU ── -->
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="home.html" onclick="closeMenu()">Home</a>
+        <a href="cart.html" onclick="closeMenu()">Cart</a>
+        <a href="#Products" class="active" onclick="closeMenu()">Products</a>
+        <a href="contact.html" onclick="closeMenu()">Contact Us</a>
+      </div>
+
+
+      <!-- ── HERO ── -->
+      <section class="hero">
+        <h1><span></span><span></span></h1>
+        <h1><span> Top Gadgets</span><br /><span style="color: #c8d8ff;">  Best Prices</span></h1>
+        <p>Shop the latest monitors, phones, and laptops all in one place.</p>
+        <button onclick="scrollToProducts()">Shop Now</button>
+      </section>
+
+      <!-- ── PRODUCTS TITLE ── -->
+      <h2 class="section-title" id="products">Our Products</h2>
+
+      <!-- ── FILTER BUTTONS ── -->
+      <div class="filter-bar">
+        <button onclick="showAll()">All</button>
+        <button onclick="filterBy('laptop')">Laptops</button>
+        <button onclick="filterBy('phone')">Phones</button>
+      </div>
+
+      <!-- ── PRODUCT GRID ── -->
+      <!-- Each card has a class for its category so we can filter it -->
+
+      <div class="product-grid">
+        
+        </div>
+        <div style="justify-content: center; text-align: center">
+        <a href="Product.html">
+          <button class="viewmore">View More</button>
+        </a>
+      </div>
+
+      <!-- ── ABOUT US ── -->
+      <section class="about-section">
+        <div class="about-wrapper">
+          <p class="about-label">Who We Are</p>
+          <h2 class="about-title">
+            Your #1 Stop for <span>Phones & Laptops</span>
+          </h2>
+
+          <div class="about-grid">
+            <!-- LEFT TEXT -->
+            <div class="about-text">
+              <p>
+                Ultimate Tech is a Lagos-based gadget store specialising in
+                premium phones and laptops. We help people get quality devices
+                without overpaying — from budget options to premium picks,
+                depending on what you need.
+              </p>
+              <p>
+                Whether you're a student, a professional, or just looking to
+                upgrade — we've got the right device for you at the right price.
+              </p>
+
+              <div class="about-location">
+                <span>📍</span>
+                <p>
+                  8A Otigba St, Computer Village,<br />Lagos 101233, Lagos,
+                  Nigeria
+                </p>
+              </div>
+
+              <a
+                href="https://maps.google.com/?q=8A+Otigba+Street,+Computer+Village,+Lagos+101233,+Lagos,+Nigeria"
+                target="_blank"
+                class="about-btn"
+              >
+                📍 Get Directions
+              </a>
+            </div>
+
+            <!-- RIGHT STAT CARDS -->
+            <div class="about-stats">
+              <div class="stat-card">
+                <p>50+</p>
+                <p>Products Available</p>
+              </div>
+
+              <div class="stat-card">
+                <p>24/7</p>
+                <p>Customer Support</p>
+              </div>
+
+              <div class="stat-card">
+                <p>🚚</p>
+                <p>Free Delivery Across Lagos <br>Payment is on delievery</p>
+              </div>
+
+              <div class="stat-card">
+                <p>🌍</p>
+                <p>Worldwide Shipping</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+
+      <!-- ── FOOTER ── -->
+      <footer>&copy; 2025 Ultimate Tech. All rights reserved.</footer>
+      <script src="product.js"></script>
+      <script src="cart.js"></script>
+
+      <script src="home.js"></script>
+
+      <script></script>
+
+      <script>
+        // This runs when you click "Shop Now" — it scrolls down to the products
+        const scrollToProducts = () => {
+          document
+            .getElementById("products")
+            .scrollIntoView({ behavior: "smooth" });
+        };
+
+        // This shows ALL cards
+        const showAll = () => {
+          // get every card on the page
+          var allCards = document.querySelectorAll(".card");
+
+          // loop through each card and remove the "hidden" class
+          for (var i = 0; i < allCards.length; i++) {
+            allCards[i].classList.remove("hidden");
+          }
+        };
+
+        // This filters cards by category (monitor, phone, or laptop)
+        function filterBy(category) {
+          // first show all cards
+          showAll();
+
+          // get all cards that do NOT match the chosen category
+          var otherCards = document.querySelectorAll(
+            ".card:not(." + category + ")",
+          );
+
+          // hide those cards
+          for (var i = 0; i < otherCards.length; i++) {
+            otherCards[i].classList.add("hidden");
+          }
+        }
+
+        function flipCard(cardId) {
+          var card = document.getElementById(cardId);
+          card.classList.toggle("flipped");
+        }
+      </script>
+    </section>
+  </body>
+</html>
